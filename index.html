@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rakhi Special 💖</title>
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;font-family:Arial,sans-serif;
+  background:linear-gradient(135deg,#fff0f6,#ffe4ec,#fff8ed);
+  min-height:100vh;color:#5a2440;overflow-x:hidden;
+}
+.container{max-width:850px;margin:auto;padding:28px 18px;text-align:center}
+.card{
+  background:rgba(255,255,255,.88);border-radius:28px;padding:30px;
+  box-shadow:0 12px 35px rgba(120,30,70,.15);margin-top:25px;
+}
+h1{font-size:clamp(2rem,7vw,4rem);margin:10px 0;color:#c52d68}
+h2{color:#b82c62}
+p{font-size:1.08rem;line-height:1.7}
+.heart{font-size:55px;animation:beat 1.2s infinite}
+@keyframes beat{50%{transform:scale(1.18)}}
+button{
+  border:0;border-radius:30px;padding:13px 23px;margin:8px;
+  background:#d93673;color:white;font-size:16px;cursor:pointer;
+  transition:.2s;
+}
+button:hover{transform:translateY(-2px);background:#b9235b}
+.option{
+  background:#fff1f5;color:#7d3152;border:2px solid #f5b7cb;
+  width:min(100%,600px);display:block;margin:12px auto;
+}
+.hidden{display:none}
+.question{font-size:1.3rem;font-weight:bold;margin:22px 0}
+.result{font-size:1.2rem;font-weight:bold;color:#b5235b;min-height:40px}
+.message{
+  background:#fff6fa;border:2px dashed #e98aaa;padding:24px;
+  border-radius:20px;text-align:left;white-space:pre-line;
+}
+.rakhi{
+  width:140px;height:140px;border-radius:50%;margin:20px auto;
+  background:radial-gradient(circle,#ffd76a 0 15%,#e85d91 16% 28%,#ffd76a 29% 38%,#d93673 39% 55%,#ffd76a 56% 62%,transparent 63%);
+  box-shadow:0 0 0 12px #ffe6ef,0 10px 30px rgba(0,0,0,.12);
+}
+footer{margin:25px;color:#9a5570}
+.confetti{position:fixed;top:-20px;font-size:22px;animation:fall 4s linear forwards;pointer-events:none}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:0}}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="card" id="intro">
+    <div class="heart">💖</div>
+    <div class="rakhi"></div>
+    <h1>Hey Bhai! 🥰</h1>
+    <p>I made a tiny Rakhi surprise just for you.</p>
+    <p><b>But first... let's see how well you know your sister! 😏</b></p>
+    <button onclick="startQuiz()">Start the Rakhi Quiz 🎀</button>
+  </div>
+
+  <div class="card hidden" id="quiz">
+    <div class="heart">🎀</div>
+    <div id="question" class="question"></div>
+    <div id="options"></div>
+    <div id="result" class="result"></div>
+    <button id="next" class="hidden" onclick="nextQuestion()">Next ❤️</button>
+  </div>
+
+  <div class="card hidden" id="special">
+    <div class="heart">💝</div>
+    <h2>Okay Bhai... you made it! 🥹</h2>
+    <p>Now comes the part I really wanted you to see.</p>
+    <button onclick="showMessage()">Open Your Rakhi Message 💌</button>
+    <div id="message" class="hidden">
+      <div class="message">
+Dear Bhai ❤️,
+
+No matter how much we fight, tease each other, or annoy each other,
+you will always be one of the most special people in my life.
+
+You are not just my brother. You are my partner in crime,
+my personal protector, my biggest headache, and someone
+I know I can always count on. 😂❤️
+
+On this Rakhi, I just want to say thank you for being there,
+for all the little things you do, and for making life more fun.
+
+I may not say it every day, but I am really lucky to have you as my brother.
+
+Happy Raksha Bandhan, Bhai! 🪢❤️
+Stay happy, stay successful, and don't forget...
+you have the best sister ever. 😌😂
+
+With lots of love,
+Your Sister 💕
+      </div>
+      <button onclick="celebrate()">One More Surprise 🎉</button>
+    </div>
+  </div>
+  <footer>Made with love by your sister ❤️</footer>
+</div>
+
+<script>
+const questions=[
+  {
+    q:"Who is more likely to annoy the other first? 😈",
+    a:["Bhai 😎","Sister 😇","Both equally 😂"],
+    correct:2
+  },
+  {
+    q:"Who secretly cares more, even if they don't show it? 👀",
+    a:["Bhai ❤️","Sister ❤️","Both! 🥹"],
+    correct:2
+  },
+  {
+    q:"Who deserves the biggest Rakhi gift? 🎁",
+    a:["Bhai, obviously 😌","Sister, obviously 😌","Both, because peace is important 😂"],
+    correct:2
+  },
+  {
+    q:"What is the most important thing between us? 💕",
+    a:["Winning every argument","Making fun of each other","Always being there for each other"],
+    correct:2
+  }
+];
+
+let current=0;
+
+function startQuiz(){
+  document.getElementById("intro").classList.add("hidden");
+  document.getElementById("quiz").classList.remove("hidden");
+  loadQuestion();
+}
+function loadQuestion(){
+  const q=questions[current];
+  document.getElementById("question").textContent=(current+1)+". "+q.q;
+  document.getElementById("result").textContent="";
+  document.getElementById("next").classList.add("hidden");
+  const box=document.getElementById("options");
+  box.innerHTML="";
+  q.a.forEach((answer,i)=>{
+    const b=document.createElement("button");
+    b.className="option";
+    b.textContent=answer;
+    b.onclick=()=>choose(i);
+    box.appendChild(b);
+  });
+}
+function choose(i){
+  const q=questions[current];
+  document.querySelectorAll(".option").forEach(b=>b.disabled=true);
+  const result=document.getElementById("result");
+  if(i===q.correct){
+    result.textContent="Correct! You know us well. 🥹❤️";
+  }else{
+    result.textContent="Hmm... nice try! 😜 But I still love you.";
+  }
+  document.getElementById("next").classList.remove("hidden");
+}
+function nextQuestion(){
+  current++;
+  if(current<questions.length) loadQuestion();
+  else{
+    document.getElementById("quiz").classList.add("hidden");
+    document.getElementById("special").classList.remove("hidden");
+  }
+}
+function showMessage(){
+  document.getElementById("message").classList.remove("hidden");
+  celebrate();
+}
+function celebrate(){
+  for(let i=0;i<45;i++){
+    const c=document.createElement("div");
+    c.className="confetti";
+    c.textContent=["❤️","💖","🎀","✨","🌸","💝"][Math.floor(Math.random()*6)];
+    c.style.left=Math.random()*100+"vw";
+    c.style.animationDelay=Math.random()*1.5+"s";
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),5000);
+  }
+}
+</script>
+</body>
+</html>
